@@ -1,0 +1,168 @@
+/* Favorites Panel container */
+.favorites-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 100vh;
+  background-color: coral;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.favorites-panel.open {
+  transform: translateX(0);
+}
+
+/* Panel header */
+.favorites-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.favorites-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgb(225, 225, 225);
+}
+
+.favorites-header h2:hover{
+  color: white;
+}
+
+.favorites-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Favorites list */
+.favorites-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Single favorite card */
+.favorite-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  width: 340px;
+  align-self: center;
+  margin-top: 15px;
+  background-color: #f8f8f8;
+  border-radius: 10px;
+  padding: 10px;
+  transition: all 0.2s ease;
+}
+
+.favorite-card:hover {
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+  /* box-shadow: 0px 4px 8px rgb(177, 0, 0, 0.3) ; */
+
+}
+
+.flex-img-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-card img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 15px;
+}
+
+/* Card details */
+.favorite-card-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.favorite-card-details h3 {
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 500;
+  
+}
+
+.favorite-card-details p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 5px;
+}
+
+/* Remove button */
+
+.remove-btn,
+.close-btn {
+  background: rgb(214, 214, 214) !important;
+  color: rgb(177, 0, 0) !important;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 30px !important;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-btn:active {
+  background-color: coral !important;
+}
+
+
+.clear-all-btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  width: 340px;
+  height: 40px;
+  background-color: whitesmoke;
+  color: darkred;
+  font-size: 20px;
+  border: none;
+  box-shadow: 0px 5px 10px rgba(177, 68, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.clear-all-btn:hover{
+  box-shadow: 0px 4px 8px rgb(0, 0, 0, 0.5) ;
+  transform: translateY(-3px)
+}
+.clear-all-btn:active {
+  background-color: coral !important;
+}
+
+.no-favorites{
+  text-align: center;
+  font-size: 30px;
+  color: rgb(222, 221, 221);
+  padding-top: 40vh;
+}
+
+.no-favorites:hover{
+  color: white;
+}

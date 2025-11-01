@@ -1,0 +1,131 @@
+/* OrderPage.css uchun oddiy uslublar (Flexbox asosida) */
+.orders-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 40px auto;
+    margin-left: 255px;
+}
+
+.orders-title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.no-orders-message {
+    text-align: center;
+    padding: 50px;
+    border: 1px dashed #ccc;
+}
+
+.orders-main-box {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.order-row {
+    display: flex;
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.order-row.header {
+    background-color: #001f4d; /* Navy Blue */
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+/* Ustun kengliklari */
+.col {
+    flex-grow: 1;
+    padding: 0 5px;
+}
+.col-user { flex-basis: 15%; min-width: 150px; display: flex; align-items: center; }
+.col-product { flex-basis: 35%; min-width: 250px; display: flex; align-items: center; gap: 10px;}
+.col-qty { flex-basis: 10%; min-width: 60px; }
+.col-promo { flex-basis: 15%; min-width: 100px; }
+.col-total { flex-basis: 10%; min-width: 80px; font-weight: bold; }
+.col-status { flex-basis: 15%; min-width: 120px; }
+
+/* Mijoz Detallari */
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+.user-details small {
+    color: #666;
+    font-size: 0.8em;
+}
+
+/* Mahsulot Detallari */
+.product-thumb {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.order-address {
+    font-size: 0.75em;
+    color: #999;
+    display: block;
+    margin-top: 2px;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: white;
+}
+.status-yangi { background-color: #ffc107; color: #333;} /* Sariq */
+.status-bajarilmoqda { background-color: #007bff; } /* Moviy */
+.status-yakunlandi { background-color: #28a745; } /* Yashil */
+
+.order-date {
+    display: block;
+    font-size: 0.7em;
+    color: #999;
+    margin-top: 3px;
+}
+
+.no-promo {
+    color: #aaa;
+}
+.has-promo {
+    color: #e83e8c; /* Pushti/Qizil */
+    font-weight: 600;
+}
+
+/* src/UIcomponents/Modals/OrderPage/OrderPage.css ichiga qo'shing */
+
+.orders-main-box .order-row.is-cancelled {
+    /* Bekor qilingan buyurtmani xiralashtirish */
+    opacity: 0.5; 
+    background-color: #f7f7f7; 
+    transition: opacity 0.3s ease; 
+}
+/* Bekor qilingan buyurtma hover bo'lganda biroz tiklanishi */
+.orders-main-box .order-row.is-cancelled:hover {
+    opacity: 0.75; 
+}
+
+/* Bekor qilingan holatda statusni o'zgartirishni bloklash (ixtiyoriy) */
+.orders-main-box .order-row.is-cancelled .status-select {
+    pointer-events: none;
+}

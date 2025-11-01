@@ -1,0 +1,95 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+  }
+  
+  .footer {
+    width: 100%;
+    background: rgb(0, 0, 54); /* to'q moviy fon */
+    color: #e2e8f0;
+    display: flex;
+    justify-content: space-around;
+    padding: 60px 20px;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  
+  /* Logo va matn */
+  .footer .logo h1 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    transition: 0.3s ease;
+  }
+  
+  .footer .logo h1:hover {
+    color: coral; /* orange hover */
+    cursor: pointer;
+  }
+  
+  .footer p {
+    font-size: 16px;
+    color: #cbd5e1;
+    margin-top: 10px;
+    line-height: 1.6;
+    transition: 0.3s;
+  }
+  
+  .footer p:hover {
+    color: coral;
+    cursor: pointer;
+  }
+  
+  /* Ul & Links */
+  .footer ul {
+    width: 220px;
+  }
+  
+  .footer ul li {
+    font-size: 16px;
+    color: #cbd5e1;
+    line-height: 2;
+    transition: all 0.3s ease;
+  }
+  
+  .footer ul li:hover {
+    color: coral;
+    transform: translateX(5px);
+    cursor: pointer;
+  }
+  
+  /* Social icons */
+  .footer .icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+  }
+  
+  .footer .icons a {
+    font-size: 20px;
+    color: #cbd5e1;
+    transition: all 0.3s ease;
+  }
+  
+  .footer .icons a:hover {
+    color: coral;
+    transform: scale(1.2);
+  }
+  
+  /* Responsiveness */
+  @media (max-width: 768px) {
+    .footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  
+    .footer ul {
+      width: 100%;
+    }
+  }
+  

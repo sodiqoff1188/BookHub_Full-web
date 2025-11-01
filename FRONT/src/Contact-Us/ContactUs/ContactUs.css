@@ -1,0 +1,139 @@
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 2rem;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Titles */
+  .title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: .5rem;
+    color: #222;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+  
+  /* Wrapper */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+  }
+  
+  /* Contact info */
+  .contact-info {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 2rem;
+    border-radius: 12px;
+  }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e85d04;
+    margin-bottom: 1rem;
+  }
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .info-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+  .icon {
+    background: #e85d04;
+    color: #fff;
+    border-radius: 50%;
+  }
+  
+  /* Address list */
+  .address-list {
+    margin: .5rem 0 0 1.2rem;
+    color: #555;
+  }
+  
+  /* Contact form */
+  .contact-form {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 2rem;
+    border-radius: 12px;
+  }
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+  .label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: .4rem;
+  }
+  .input, .textarea {
+    width: 100%;
+    padding: .8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: .95rem;
+  }
+  .input:focus, .textarea:focus {
+    border-color: #e85d04;
+    outline: none;
+  }
+  .input-error {
+    border-color: red;
+  }
+  .error-text {
+    color: red;
+    font-size: .85rem;
+    margin-top: .3rem;
+  }
+  .textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  
+  /* Button */
+  .btn {
+    background: #e85d04;
+    color: white;
+    padding: .9rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+  }
+  .btn:hover {
+    background: #d35400;
+  }
+  
+  /* Suggestions */
+  .suggestions {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    margin-top: .3rem;
+    border-radius: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 10;
+    width: 100%;
+  }
+  .suggestion-item {
+    padding: .6rem;
+    cursor: pointer;
+  }
+  .suggestion-item:hover {
+    background: #ffe5d0;
+  }
+  

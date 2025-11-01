@@ -1,0 +1,286 @@
+/* src/components/toke.css */
+
+.product-slider-wrapper {
+    max-width: 1400px;
+    margin: 40px auto;
+    height: 90vh;
+    font-family: Arial, sans-serif;
+}
+
+/* Har bir slider itemi uchun konteyner (bu sizning .product-card bo'ladi) */
+.single-product-slide {
+    padding: 20px;
+    /* Slider ichidagi bo'sh joy */
+    display: flex !important;
+    /* Slider itemlari odatda block bo'ladi, flex qilish kerak */
+    align-items: center;
+    justify-content: space-around;
+    gap: 1rem;
+    /* Detallar va rasm orasidagi masofa */
+    border-radius: 15px;
+    min-height: 400px;
+    /* Minimal balandlik */
+    height: 90vh;
+}
+
+.slide-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+    gap: 10px;
+}
+
+.slide-fav-button {
+    width: 200px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.FaHeart{
+    color: red;
+    font-size: 20px;
+}
+
+.FaHeart-border{
+    color: coral;
+    font-size: 25px;
+    transition: all 0.1s ease;
+}
+
+
+.slide-details-button {
+    width: 240px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.slide-details-button {
+    background: whitesmoke;
+    color: coral;
+}
+
+.slide-fav-button {
+    background: whitesmoke;
+    color: coral;
+}
+.slide-fav-button:hover .FaHeart-border{
+    background-color: coral;
+    color: white;
+    border-radius: 100%;
+}
+
+.favorites-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.3);
+  padding: 20px;
+  transition: right 0.3s ease;
+  z-index: 999;
+}
+
+.favorites-panel.open {
+  right: 0;
+}
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.favorite-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+
+.slide-fav-button:hover  {
+    background: coral;
+    color: white;
+}
+
+
+/* Rasmdagi chap qism: Ma'lumotlar joylashgan joy */
+.slide-details-section {
+    flex: 0;
+    /* Mavjud bo'sh joyni egallaydi */
+    text-align: left;
+    padding: 20px;
+}
+
+.slide-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #2c3e50;
+    /* To'q ko'k rang */
+    margin-bottom: 1rem;
+}
+
+.slide-price-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 1.5rem;
+}
+
+.slide-current-price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #e67e22;
+    /* To'q sariq */
+}
+
+.slide-original-price {
+    font-size: 1.6rem;
+    color: #95a5a6;
+    /* Kulrang */
+    text-decoration: line-through;
+}
+
+
+
+.slide-details-button:hover {
+    background-color: #e67e22;
+    color: #fff;
+}
+
+/* Rasmdagi o'ng qism: Rasm joylashgan joy */
+.slide-image-section {
+    width: 650px;
+    /* Rasm qismining eni */
+    height: 650px;
+    /* Rasm qismining balandligi */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide-image-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 10%;
+    /* Dumaloq shakl */
+    overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+/* React Slick o'qlari va nuqtalari uchun stillar */
+.slick-prev:before,
+.slick-next:before {
+    color: #2c3e50 !important;
+    /* O'qlar rangi */
+    font-size: 30px !important;
+}
+
+.slick-dots li button:before {
+    color: #e67e22 !important;
+    /* Nuqta indikatorlar rangi */
+    font-size: 10px !important;
+}
+
+.slick-dots li.slick-active button:before {
+    color: #2c3e50 !important;
+    /* Aktiv nuqta indikator rangi */
+}
+
+/* src/components/toke.css */
+
+/* ... Mavjud stillaringiz shu yerda ... */
+
+/* Tugmalarning umumiy stillari */
+.slick-prev,
+.slick-next {
+    width: 50px !important;
+    height: 50px !important;
+
+    background-color: #ff6600 !important;
+    /* To'q sariq fon rangi */
+    border-radius: 8px !important;
+    /* Tugma chetlarini yumaloqlash */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 10;
+
+}
+
+/* Sichqoncha ustiga kelganda rangini o'zgartirish */
+.slick-prev:hover,
+.slick-next:hover {
+    background-color: #e65c00 !important;
+}
+
+/* Tugmalarning joylashuvi */
+.slick-prev {
+    left: -58px !important;
+}
+
+.slick-next {
+    right: -56px !important;
+}
+
+.slick-prev:before,
+.slick-next:before {
+    font-family: 'Font Awesome';
+    font-size: 50px !important;
+    color: white !important;
+}
+
+.slick-prev:before {
+    content: '\2039' !important;
+    font-weight: bold;
+}
+
+.slick-next:before {
+    content: '\203A' !important;
+    font-weight: bold;
+}
+
+
+
+
+/* Responsivlik (ixtiyoriy, lekin yaxshi amaliyot) */
+@media (max-width: 768px) {
+    .single-product-slide {
+        flex-direction: column;
+        /* Mobil qurilmalarda ustma-ust qo'yish */
+        gap: 2rem;
+    }
+
+    .slide-title {
+        font-size: 2.5rem;
+    }
+
+    .slide-image-section {
+        width: 250px;
+        height: 250px;
+    }
+}

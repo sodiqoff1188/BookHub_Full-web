@@ -1,0 +1,215 @@
+/* RecommendedProducts.css - YANGILANGAN */
+
+/* Yuqori darajadagi section */
+.malumotlar-section { /* 'recommended-section' o'rniga */
+    margin: 0 auto;
+    font-family: 'Arial', sans-serif;
+    width: 100%;
+    height: 100vh;
+    padding: 30px 20px;
+    margin-top: 100px;
+}
+
+
+
+/* Slider Headeri */
+.slider-header-title { /* 'section-header h2' o'rniga */
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center; /* Qo'shimcha: Agar alohida joylashgan bo'lsa, o'rtada turishi uchun */
+}
+
+.divider {
+    height: 3px;
+    background-color: rgb(0, 0, 73);
+    margin: 30px 0;
+}
+
+/* Slider va Kontrollarni o'rab turuvchi div */
+.slider-malumot-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px; /* Header va kontrollerlar ostida bo'sh joy */
+}
+
+/* Slider Boshqaruvlari */
+.slider-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.slider-arrow-button {
+    background-color: transparent;
+    border: 1px solid rgb(0, 0, 73);
+    color: rgb(0, 0, 73);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-arrow-button:hover {
+    background-color: rgb(0, 0, 73);
+    color: white;
+}
+
+/* Cardni o'rab turuvchi div */
+.malumotlar-card-container {
+    padding: 0 10px; /* Slider elementlari orasidagi masofa uchun */
+}
+
+/* Asosiy Card */
+.malumotlar-card { /* 'Product-card' o'rniga */
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    width: auto;
+    /* height: 500px;  Card balandligini o'rnating, agar kerak bo'lsa */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 15px; /* Paddingni oshirdim, chunki JSXda 5px edi */
+    box-shadow: 0px 2px 4px rgb(0, 0, 73, 0.2);
+    margin: 50px 0;
+    height: 100%; /* Flex konteyner ichida to'liq balandlikni olishi uchun */
+}
+
+.malumotlar-card:hover {
+    cursor: pointer;
+    transform: translateY(-5px); /* Hover effekti */
+    box-shadow: 0px 4px 8px rgb(0, 0, 73, 0.3); /* Hoverdagi soya */
+}
+
+/* === Rasm uchun === */
+.product-image {
+    width: 100%; /* Card kengligiga moslashishi uchun o'zgartirildi */
+    max-height: 260px; /* barqaror balandlik */
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+}
+
+
+/* Sarlavha */
+.pproduct-title { /* 'product-title' o'rniga, JSXdagi xatoni to'g'riladim: 'pproduct-title' */
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #222;
+    text-transform: uppercase;
+}
+
+.product-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+    font-weight: 500;
+    text-decoration: none !important;
+    overflow: hidden; /* Qo'shimcha: Uzoq matnni yashirish uchun */
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Qo'shimcha: Matnni 2 qatorga cheklash uchun */
+    -webkit-box-orient: vertical;
+    min-height: 40px; /* Qo'shimcha: Ikki qator uchun minimal balandlik */
+}
+
+.product-price {
+    margin-bottom: 20px;
+}
+
+.current-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e53935;
+    margin-right: 8px;
+}
+
+.original-price {
+    font-size: 16px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+/* Tugma Konteyneri */
+.Recomendet-buttons-flex {
+    width: 100%;
+}
+
+.add-to-cart-btn {
+    background-color: rgb(243, 77, 16);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border 0.2s ease, padding 0.2s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.add-to-cart-btn:hover {
+    background-color: rgb(235, 164, 138);
+    color: rgb(1, 1, 77);
+    border: 3px solid rgb(1, 1, 76);
+    padding: 8px 23px;
+}
+
+/* Loading va No products state-lar */
+.Loading-state {
+    text-align: center;
+    padding: 50px;
+    font-size: 20px;
+}
+
+.no-products {
+    text-align: center;
+    padding: 50px;
+    font-size: 20px;
+}
+
+
+/* Icon uchun animatsiya - (AiOutlineShoppingCart) */
+/* Cart ikonkasining maxsus klassi yo'q, shuning uchun button ichidagi SVG/Icon stilizatsiya qilinadi. */
+
+/* === BOSHQA MAXSUS KLASSLARNI O'CHIRDIM/TO'G'RILADIM === */
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    /* 1200px da 4 tadan 3 taga o'tish */
+}
+
+@media (max-width: 1024px) {
+    /* 1024px da 3 tadan 2 taga o'tish */
+}
+
+@media (max-width: 768px) {
+    .malumotlar-card-container {
+        padding: 0 5px;
+    }
+    .malumotlar-card {
+        padding: 15px;
+    }
+
+    .product-image {
+        max-height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* 480px da 2 tadan 1 taga o'tish */
+    .slider-header-title {
+        font-size: 24px;
+    }
+}

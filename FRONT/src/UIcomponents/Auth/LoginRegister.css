@@ -1,0 +1,95 @@
+/* src/UIcomponents/Auth/LoginRegister.css */
+
+.auth-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.auth-container {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  width: 350px;
+  max-width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.auth-container input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 12px 0;
+  background-color: #007bff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-container button:hover {
+  background-color: #0056b3;
+}
+
+.social-btn {
+  width: 100%;
+  padding: 10px 0;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.social-btn svg { margin-right: 8px; font-size: 18px; }
+
+.social-btn.google { background-color: #db4437; color: #fff; }
+.social-btn.google:hover { background-color: #b0352c; }
+
+.social-btn.facebook { background-color: #4267B2; color: #fff; }
+.social-btn.facebook:hover { background-color: #314d86; }
+
+.social-btn.apple { background-color: #000; color: #fff; }
+.social-btn.apple:hover { background-color: #222; }
+
+.auth-container hr { margin: 20px 0; border: 0; border-top: 1px solid #ccc; }
+
+.otp-section input { margin-top: 10px; }
+
+.auth-container p { font-size: 14px; margin-top: 15px; }
+.auth-container p a { color: #007bff; text-decoration: none; font-weight: 500; }
+.auth-container p a:hover { text-decoration: underline; }

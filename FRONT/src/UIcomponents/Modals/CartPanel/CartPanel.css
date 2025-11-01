@@ -1,0 +1,139 @@
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100vh;
+  background: coral;
+  box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+  padding: 20px;
+  transition: right 0.3s ease;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+
+
+.cart-panel.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.cart-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.cart-item-info h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.cart-item-info p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.clear-cart, .remove-btn, .close-btn {
+  background: red;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+
+/* CartPanel.css */
+
+.cart-item-card {
+    /* Agar sizda favorite-card'da display: flex yo'q bo'lsa, buni qo'shing */
+    display: flex;
+    justify-content: space-between; /* Elementlarni ikki chetga surish */
+    align-items: center;
+    gap: 10px; /* Bo'shliq uchun */
+}
+
+.item-actions {
+    display: flex;
+    flex-direction: column; /* Tugmalarni ustma-ust qo'yish */
+    align-items: flex-end; /* O'ng tomonga yopishtirish */
+    gap: 5px; /* Tugmalar orasidagi bo'shliq */
+}
+
+.order-button {
+    background-color: rgb(197, 196, 196); /* Ko'k rang */
+    color: rgb(108, 0, 0);
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.2s;
+
+}
+
+.order-button:hover {
+    background-color: coral;
+    color: #fff;
+}
+
+
+
+/* CartPanel.css (Qo'shimcha stil) */
+
+.purchased-button {
+    background-color: #2ecc71; /* Yashil rang */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: not-allowed; /* Bosilmasligini bildiruvchi kursor */
+    opacity: 0.7;
+    transition: none;
+}
+
+/* CartPanel.css ga qo'shing */
+
+.item-actions .status-button {
+    background-color: #ff9800; /* Aktiv status: to'q sariq */
+    color: white;
+    font-weight: bold;
+    cursor: default;
+}
+
+.item-actions .confirm-button {
+    background-color: #4CAF50; /* Tasdiqlash tugmasi: Yashil */
+    color: white;
+    font-weight: bold;
+    border: none;
+}
+
+.item-actions .status-button.disabled {
+    opacity: 0.7;
+}
+
+.item-actions .confirm-button:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.favorite-img{
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}

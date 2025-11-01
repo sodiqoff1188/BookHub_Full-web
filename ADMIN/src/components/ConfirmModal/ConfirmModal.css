@@ -1,0 +1,79 @@
+/* ConfirmModal.css */
+
+/* 1. Orqa fonni xiralashtirish (Modal Backdrop) */
+.modal-backdrop {
+  position: fixed; /* Ekranga yopishtirish */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Qora rang va shaffoflik */
+  display: flex;
+  justify-content: center; /* Modalni markazga joylash */
+  align-items: center;
+  z-index: 1000; /* Boshqa elementlardan yuqorida turishi uchun */
+}
+
+/* 2. Asosiy Modal Oyna */
+.custom-modal {
+  background-color: #2e2e2e; /* To'q kulrang fon */
+  color: #ffffff; /* Oq rangdagi matn */
+  border-radius: 6px;
+  width: 90%; /* Kichik ekranlar uchun */
+  max-width: 400px; /* Maksimal kenglik */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  padding: 15px;
+}
+
+/* 3. Sarlavha (Header) */
+.modal-header {
+  font-size: 14px;
+  color: #cccccc; /* Sarlavha matni biroz ochroq */
+  padding-bottom: 10px;
+  border-bottom: 1px solid #444444; /* Pastki chegara */
+  margin-bottom: 15px;
+}
+
+/* 4. Xabar Qismi (Body) */
+.modal-body {
+  font-size: 16px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+/* 5. Tugmalar (Footer) */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end; /* Tugmalarni o'ng tomonga joylash */
+  gap: 10px; /* Tugmalar orasidagi bo'shliq */
+}
+
+/* 6. Tugmalar Stili */
+.modal-button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* OK tugmasi (Primary Button - Ko'k) */
+.primary-button {
+  background-color: #007bff; /* Ko'k rang */
+  color: white;
+}
+
+.primary-button:hover {
+  background-color: #0056b3;
+}
+
+/* Otmena tugmasi (Secondary Button - Kulrang) */
+.secondary-button {
+  background-color: #555555; /* To'q kulrang */
+  color: white;
+}
+
+.secondary-button:hover {
+  background-color: #6c757d;
+}

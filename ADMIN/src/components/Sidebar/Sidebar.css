@@ -1,0 +1,195 @@
+.sidebar {
+  width: 250px;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  height: 100vh;
+  padding: 20px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  position: fixed; /* Elementni ekran oynasiga nisbatan fiksatsiya qiladi */
+  top: 0;          /* Yuqori chetga yopishtiradi */
+  left: 0;         /* Chap chetga yopishtiradi */
+  /* Kerakli kenglik va balandlikni ham qo'shishingiz kerak */
+  width: 250px;    /* Masalan, yon panel uchun kenglik */
+  height: 100vh;   /* Butun ekran balandligini egallaydi */
+  /* Boshqa mavjud stillaringizni saqlang */
+}
+
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ecf0f1;
+  margin: 0;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  margin-bottom: 10px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  color: #ecf0f1;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-weight: 500;
+}
+
+/* Sidebar tugmalari uchun hover effekti */
+.sidebar-link:hover {
+  background-color: #34495e;
+  transform: translateX(5px);
+}
+
+/* Faol tugma stili (React Router bilan ishlatish uchun) */
+.sidebar-link.active {
+  background-color: #3498db;
+  color: #fff;
+}
+
+/* Sidebar.css */
+
+/* Umumiy link uslubi (Position Relative qo'shdik) */
+.sidebar-link {
+    display: block;
+    padding: 10px 15px;
+    color: #f1f1f1;
+    text-decoration: none;
+    position: relative; /* ::after elementini joylash uchun shart */
+    transition: all 0.3s ease;
+    overflow: hidden; /* Agar matn uzayib ketsa, chiziqcha o'z joyida qoladi */
+}
+
+/* Hover uslubi */
+.sidebar-link:hover {
+    background-color: #384252;
+    color: #ffffff;
+}
+
+/* ========================================= */
+/* 🌟 Chapdan o'ngga tortiluvchi chiziqcha mantiqi 🌟 */
+/* ========================================= */
+
+/* Barcha linklarga chiziqchaning boshlang'ich holatini berish */
+.sidebar-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0; /* Pastki qismga joylashtirish */
+    left: 0;
+    width: 100%; /* Chiziqchaning umumiy kengligi */
+    height: 3px; /* Chiziqchaning qalinligi */
+    background-color: #ffc107; /* Chiziqchaning rangi */
+    
+    /* Boshlang'ich holat: kengligi 0 ga teng */
+    transform: scaleX(0); 
+    transform-origin: left; /* Transformatsiyani chap tomondan boshlash */
+    transition: transform 1s ease-out; /* Animatsiya silliqligi */
+}
+
+/* 🚀 Aktiv holatda animatsiyani ishga tushirish */
+.active-sidebar-link {
+    color: #ffffff; 
+    background-color: #384252; /* Aktiv fon rangi, ko'rinish uchun */
+}
+
+.active-sidebar-link::after {
+    /* Aktiv bo'lganda kenglikni 100% ga yetkazish (0 dan 1 gacha) */
+    transform: scaleX(1); 
+}
+
+/* Sidebar.css */
+
+/* Asosiy Sidebar stili (avvalgi javobdagi fixed style saqlangan) */
+.sidebar {
+  /* Sizning asosiy foningiz rangi */
+  background-color: #2c3e50; 
+  position: fixed; 
+  top: 0;         
+  left: 0;        
+  width: 250px;   
+  height: 100vh;  
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  /* Matn ranglari odatda oq bo'ladi */
+  color: #ecf0f1; 
+}
+
+/* -------------------- HEADER STILLARI -------------------- */
+.sidebar-header {
+  text-align: center;
+  padding: 20px 0 15px 0; /* Paddingni o'zgartirdik */
+  margin-bottom: 10px;
+  /* Pastki qismni ajratuvchi chiziq */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.logo-image {
+  /* Logotip uchun o'lchamlar */
+ font-size: 60px;
+ color: gold;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff; /* Sayt nomi oq rangda */
+}
+
+.admin-subtitle {
+  font-size: 13px;
+  color: #bdc3c7; /* "ADMIN PANEL" rangi biroz xira */
+  font-weight: 400;
+  margin-top: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* -------------------- MENU STILLARI -------------------- */
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  margin: 5px 0;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #ecf0f1;
+  font-size: 16px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar-link:hover {
+  background-color: #34495e; /* Hover foni */
+  color: #ffffff;
+}
+
+/* Aktiv element uchun stil (agar sizda aktiv yo'l bo'lsa) */
+.sidebar-link.active {
+  background-color: #3498db; /* Ko'k rang */
+  color: white;
+  border-left: 5px solid #f1c40f; /* Yon chiziq */
+}
+

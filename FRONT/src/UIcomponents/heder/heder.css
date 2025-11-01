@@ -1,0 +1,924 @@
+/* Umumiy reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  width: 100%;
+  background: #fff !important;
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  z-index: 999;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow: hidden; /* scroll chiqmasligi uchun */
+}
+
+/* Modal */
+.profile-modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 30px;
+  width: 400px;
+  max-width: 90%;
+  max-height: 90%; /* scroll chiqmasligi uchun */
+  overflow-y: auto; /* agar content ko‘p bo‘lsa ichida scroll */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* Rasmlar */
+.modal-profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 15px auto;
+}
+
+/* Tugmalar */
+.modal-btn {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Heder.css fayliga qo'shiladigan stillar */
+
+/* Profil modalidagi rasm va ma'lumotlarni yonma-yon joylash */
+.profile-info-container {
+    display: flex; /* Flexbox yordamida elementlarni yonma-yon qo'yamiz */
+    align-items: center; /* Vertikal o'rtaga tekislash */
+    gap: 15px; /* Rasm va ism/bio orasidagi bo'shliq */
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee; /* Optsional: ajratuvchi chiziq */
+}
+
+/* Rasmning o'lchamini va shaklini sozlash */
+.profile-modal .modal-profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    /* Eski joylashuvdagi marginlarni tozalash */
+    margin: 0; 
+}
+
+/* Ism va Bio/Bo'y joylashgan qism */
+.name-bio-section {
+    display: flex;
+    flex-direction: column; /* Elementlarni ustma-ust qo'yamiz */
+    align-items: flex-start; /* Chapga tekislash */
+}
+
+.name-bio-section h4 {
+    margin: 0; /* Ism atrofidagi bo'shliqlarni olib tashlash */
+    font-size: 1.2em;
+    color: #001f4d;
+}
+
+.name-bio-section p {
+    margin: 5px 0 0 0; /* Bio (Bo'y) ismdan keyin kichik bo'shliq bilan chiqadi */
+    font-size: 0.9em;
+    color: #555;
+}
+
+.modal-btn:hover {
+  background-color: #45a049;
+}
+
+/* Edit section */
+.edit-section label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.edit-section input,
+.edit-section textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+
+.heder {
+  width: 100%;
+  background: #fff;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-logo-book {
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+
+
+.favorites-count {
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  margin-left: 5px;
+}
+
+/* Yurakcha icon oddiy */
+.empty-heart {
+  color: #555;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  font-size: 25px;
+}
+
+.empyt-cart{
+  font-size: 25px;
+  color: #555;
+  transition: color 0.3s ease;
+
+}
+
+.active-cart{
+   font-size: 25px;
+  color: coral;
+}
+
+.empyt-cart:hover{
+  color: coral;
+}
+
+.empty-heart:hover {
+  color: coral;
+}
+
+/* Qizil yurak (faqat favorites > 0 bo‘lsa) */
+.active-heart {
+  font-size: 25px;
+  color: coral;
+  cursor: pointer;
+}
+
+/* Son badge */
+.favorites-count {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: crimson;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.favorite-icon {
+  position: relative;
+  background-color: white !important;
+}
+/* Heder.css */
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal */
+.profile-modal {
+  background: #fff;
+  border-radius: 15px;
+  width: 400px;
+  max-width: 90%;
+  padding: 30px 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Modal heading */
+.profile-modal h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #333;
+}
+
+/* Modal profile picture */
+.modal-profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 3px solid #4CAF50;
+}
+
+/* Buttons */
+.modal-btn {
+  display: inline-block;
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin: 8px 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.modal-btn:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+/* Edit section */
+.edit-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+}
+
+/* Labels */
+.edit-section label {
+  text-align: left;
+  font-weight: 500;
+  color: #555;
+}
+
+/* Inputs */
+.edit-section input[type="text"],
+.edit-section input[type="file"],
+.edit-section textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  resize: vertical;
+  transition: 0.2s;
+}
+
+.edit-section input:focus,
+.edit-section textarea:focus {
+  border-color: #4CAF50;
+  outline: none;
+}
+
+/* Textarea for bio */
+.edit-section textarea {
+  min-height: 80px;
+  max-height: 150px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .profile-modal {
+    padding: 20px 15px;
+  }
+
+  .modal-profile-pic {
+    width: 100px;
+    height: 100px;
+  }
+
+  .modal-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+}
+
+.cart-count-badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background: red;
+  color: #fff;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 18px;
+}
+
+
+.logo-text span {
+  color: coral;
+}
+
+#p-span {
+  color: red;
+  font-weight: bolder;
+}
+
+.logo-text p {
+  font-weight: lighter;
+  letter-spacing: 1px;
+  word-spacing: 1px;
+  font-size: 12px;
+}
+
+
+
+
+.logo-book {
+  font-size: 60px;
+  color: coral;
+}
+
+.heder h2 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #222;
+}
+
+.heder h2 span {
+  color: #ff4c29;
+  /* Logoning highlight rangi */
+}
+
+.heder p {
+  font-size: 10px;
+  color: #555;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.search-bar select {
+  padding: 15px;
+  border: none;
+  outline: none;
+  background: #f9f9f9;
+  font-size: 14px;
+  color: #555;
+}
+
+.search-bar input {
+  background: #efeeee;
+  height: 50px;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.input-container {
+  position: relative;
+  width: 450px;
+}
+
+.input-container input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  display: block;
+  transition: box-shadow 0.3s ease;
+  border: none;
+}
+
+/* Focus bo‘lganda ichki nur */
+.input-container input:focus {
+  box-shadow: inset 0 0 8px rgba(255, 145, 0, 0.5);
+}
+
+/* Chapdan to‘lish effektini yaratadigan span */
+.input-container .border-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: coral;
+  transition: width 0.5s ease;
+  border-radius: 2px;
+}
+
+/* Focus bo‘lganda span to‘lib chiqadi */
+.input-container input:focus+.border-effect {
+  width: 100%;
+  color: coral;
+}
+
+.favorite-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+.favorites-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal */
+.profile-modal {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 300px;
+  text-align: center;
+  z-index: 1001;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.profile-modal h3 {
+  margin-bottom: 15px;
+}
+
+.modal-profile-pic {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.modal-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  background-color: #007BFF;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.modal-btn:hover {
+  background-color: #0056b3;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 700px;
+  /* kerak bo'lsa o'zgartir */
+  position: relative;
+}
+
+/* Input container */
+.input-container {
+  position: relative;
+  flex: 1;
+}
+
+/* Input */
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Ichki nur focus effekti */
+.search-input:focus {
+  box-shadow: inset 0 0 8px rgba(52, 152, 219, 0.5);
+}
+
+/* Pastki chiziq effekti */
+.input-container .border-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: coral;
+  transition: width 0.5s ease;
+  border-radius: 2px;
+}
+
+/* Focus bo'lganda chiziq to‘lib chiqadi */
+.search-input:focus+.border-effect {
+  width: 100%;
+}
+
+/* Qidirish tugmasi */
+.search-btn {
+  padding: 10px 12px;
+  border: none;
+  background: #3498db;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.search-btn:hover {
+  background: rgb(255, 255, 255);
+  color: coral;
+}
+
+
+.search-btn {
+  border: none;
+  padding: 0 20px;
+  height: 50px;
+  /* input bilan bir balandlikda */
+  cursor: pointer;
+  background: #f9f9f9;
+  font-size: 17px;
+  color: #626262;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+/* .search-btn:hover {
+  color: #383838;
+
+  background: #f9f9f9;
+} */
+
+
+
+/* Icons */
+.icon_cart-icon {
+  margin: 0 25px;
+}
+
+.icon {
+  position: relative;
+  font-size: 20px;
+  cursor: pointer;
+  color: coral;
+}
+
+
+
+.profile {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Responsivlik */
+@media (max-width: 768px) {
+  .search-bar {
+    display: none;
+    /* Telefonlarda search bar yashiriladi */
+  }
+
+  .header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+}
+
+/* Heder.css */
+
+/* ================= Header ================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.hader {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo-book {
+  display: flex;
+  align-items: center;
+}
+
+.logo-book {
+  font-size: 4rem;
+  color: coral;
+  }
+
+.logo-text h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo-text p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Search bar */
+.search-bar {
+  flex: 1;
+  margin: 0 20px;
+}
+
+/* Icons */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icons .profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid coral;
+}
+
+.icons .not-logged {
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* ================= Overlay & Modal ================= */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.profile-modal {
+  background-color: #fff;
+  border-radius: 12px;
+  width: 350px;
+  max-width: 90%;
+  padding: 20px;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.profile-modal h3 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  color: #333;
+}
+
+.modal-profile-pic {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 10px 0;
+  border: 2px solid #4B6CB7;
+}
+
+.modal-btn {
+  display: block;
+  width: 90%;
+  margin: 10px auto 0 auto;
+  padding: 8px 0;
+  background-color: rgb(253, 133, 89) !important;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-btn:hover {
+  background-color: rgb(253, 110, 58) !important;
+}
+
+/* ================= Edit Section ================= */
+.edit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.edit-section label {
+  font-weight: bold;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.edit-section input[type="text"],
+.edit-section input[type="file"],
+.edit-section textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.edit-section textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* ================= Favorites & Cart Badges ================= */
+.favorites-count,
+.cart-count-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #e74c3c;
+  color: #fff;
+  font-size: 0.7rem;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+}
+
+/* ################################### */
+/* ## 1. HEADER (Ekranga yopishuvchi) ## */
+/* ################################### */
+
+.header {
+    /* Ekranning yuqori qismiga yopishadi */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Qolgan kontent ustida ko'rinishi uchun */
+    z-index: 1000; 
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #ffffff; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+/* --- ICONS (Ikonkalar, header ichida joylashgan) --- */
+
+/* Ikonka badge'lari ham header ichida bo'lgani uchun z-index'ga moslashadi */
+.favorites-count,
+.cart-count-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: coral;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 5px;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* ################################### */
+/* ## 2. MODAL (Profil oynasi) ## */
+/* ################################### */
+
+/* --- OVERLAY (Orqa fon - butun ekranga yopishadi) --- */
+.overlay {
+    /* Butun ekran bo'ylab yopishadi */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Yarim shaffof qora */
+    z-index: 2000; /* Header'dan yuqorida turishi shart */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- MODALNING O'ZI (ekranning o'rtasida joylashgan) --- */
+.profile-modal {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+    /* Qo'shimcha effekt */
+    animation: fadeIn 0.3s ease-out; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-bar {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .icons {
+    margin-top: 5px;
+  }
+}
